@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="奶炎·奶破苍穹 Q版对话小游戏（同人二创）" />
+  <title>奶炎·奶破苍穹 | Q版对话小游戏</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ffd93b'/%3E%3Ccircle cx='36' cy='44' r='9' fill='%232b1e16'/%3E%3Ccircle cx='64' cy='44' r='9' fill='%232b1e16'/%3E%3Cpath d='M40 62 Q50 72 60 62' stroke='%232b1e16' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- 标题画面 -->
+    <section id="title-screen" class="screen">
+      <div class="title-inner">
+        <div id="title-hero" title="点我！">
+          <img src="assets/naiyan.jpg" alt="奶炎" />
+        </div>
+        <h1 class="game-title">奶炎·奶破苍穹</h1>
+        <div class="game-sub">Q 版 对 话 小 游 戏</div>
+        <div class="title-buttons">
+          <button id="btn-new" class="title-btn primary">开始冒险</button>
+          <button id="btn-continue" class="title-btn">继续冒险</button>
+        </div>
+        <div class="title-music">
+          <button id="btn-title-bgm" class="menu-btn">🎵 音乐开</button>
+          <label for="bgm-volume">音乐</label>
+          <input id="bgm-volume" class="bgm-volume" type="range" min="0" max="100" value="10" />
+          <button id="btn-title-voice" class="menu-btn">🗣 语音开</button>
+          <label for="voice-volume">语音</label>
+          <input id="voice-volume" class="bgm-volume" type="range" min="0" max="100" value="80" />
+          <button id="btn-title-testvoice" class="menu-btn">🎤 测试</button>
+        </div>
+        <p class="title-note">同人二创作品 · 仅供娱乐 · 非商用<br />背景音乐：《主角》（超级马里奥系列，玩家自备素材）<br />点击对话框推进剧情，做出选择，改变结局</p>
+      </div>
+    </section>
+
+    <!-- 游戏画面 -->
+    <section id="game-screen" class="screen">
+      <header id="top-bar">
+        <span id="chapter-name">序章 · 废物少爷</span>
+        <div class="stats">
+          <span class="stat-chip" title="奶气决定结局档位"><span class="ico">🔥</span><span class="stat-lbl">奶气</span><b id="stat-douqi">10</b></span>
+          <span class="stat-chip"><span class="ico">💖</span><span class="stat-lbl">魅力</span><b id="stat-charm">10</b></span>
+          <span class="stat-chip"><span class="ico">😋</span><span class="stat-lbl">快乐</span><b id="stat-fun">5</b></span>
+        </div>
+        <button id="btn-menu-toggle" class="menu-btn menu-toggle" aria-label="展开功能菜单" aria-expanded="false">☰</button>
+        <div class="menu-btns" id="menu-btns">
+          <button id="btn-menu-history" class="menu-btn" aria-label="查看剧情回顾">📜 回顾</button>
+          <button id="btn-menu-save" class="menu-btn" aria-label="保存进度">💾 存档</button>
+          <button id="btn-menu-mute" class="menu-btn" aria-label="开关音效">🔊 音效开</button>
+          <button id="btn-menu-bgm" class="menu-btn" aria-label="开关背景音乐">🎵 音乐开</button>
+          <button id="btn-menu-voice" class="menu-btn" aria-label="开关角色语音">🗣 语音开</button>
+          <button id="btn-menu-testvoice" class="menu-btn" aria-label="测试角色语音">🎤 测试</button>
+          <button id="btn-menu-auto" class="menu-btn" aria-label="开关自动播放" aria-pressed="false">⏩ 自动</button>
+          <button id="btn-menu-quit" class="menu-btn" aria-label="返回主页">🏠 主页</button>
+        </div>
+        <div id="douqi-track"><span class="douqi-tick" style="left:77.27%"></span><span class="douqi-tick" style="left:100%"></span><div id="douqi-bar"></div></div>
+      </header>
+
+      <div id="stage">
+        <div id="bg-layer"><img id="bg-img" alt="" /></div>
+        <div id="char-left" class="char-holder"></div>
+        <div id="char-right" class="char-holder"></div>
+        <div id="chapter-toast"></div>
+      </div>
+
+      <div id="dialog-area">
+        <div id="choices"></div>
+        <div id="dialog-box">
+          <div id="dialog-name">奶炎</div>
+          <p id="dialog-text" aria-live="polite"></p>
+          <span id="dialog-hint">▼ 继续</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结局画面 -->
+    <section id="end-screen" class="screen">
+      <div id="end-confetti"></div>
+      <div id="end-tone">
+        <span class="end-flag">— THE END —</span>
+        <span id="end-badge">★★★</span>
+        <h2 id="end-title">完美结局</h2>
+        <p id="end-text"></p>
+        <div class="end-stats">
+          <div class="end-stat">奶气<b id="end-douqi">0</b></div>
+          <div class="end-stat">魅力<b id="end-charm">0</b></div>
+          <div class="end-stat">快乐<b id="end-fun">0</b></div>
+        </div>
+        <p id="end-comment"></p>
+        <p id="end-next"></p>
+        <div id="end-collection"></div>
+        <button id="btn-restart">再来一次</button>
+      </div>
+    </section>
+
+    <!-- 历史面板 -->
+    <div id="history-panel">
+      <div class="history-card">
+        <div class="history-head">
+          <h3>📜 剧情回顾</h3>
+          <button id="history-close">✕</button>
+        </div>
+        <div id="history-list"></div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="fx-layer" aria-hidden="true"></div>
+  </div>
+
+  <audio id="bgm" src="assets/bgm.flac" loop preload="none"></audio>
+  <script src="script.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
