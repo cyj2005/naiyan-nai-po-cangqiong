@@ -6,3 +6,6 @@ new_nodes.json
 # 与游戏无关的交付物
 陈彦君_陈鑫_取名对比海报.html
 陈彦君_陈鑫_取名对比海报.png
+
+# 原始无损音源（线上使用 128k MP3，体积从 27.5MB 降到 4.1MB）
+assets/bgm.flac
